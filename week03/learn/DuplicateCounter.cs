@@ -24,7 +24,8 @@
 
     private static int CountDuplicates(int[] data)
     {
-        // Add code here.
-        return 0;
+        var dataSet = data.ToHashSet();
+        int duplicates = data.Length - dataSet.Count;
+        return duplicates;
     }
 }
