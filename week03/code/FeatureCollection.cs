@@ -1,5 +1,6 @@
 public class FeatureCollection
 {
-    // TODO Problem 5 - ADD YOUR CODE HERE
-    // Create additional classes as necessary
+    public string Type { get; set; }
+    public Metadata Metadata { get; set; }
+    public Feature[] Features { get; set; }
 }
