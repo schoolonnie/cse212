@@ -18,7 +18,7 @@ public class Node
             // Insert to the left
             if (Left is null)
                 Left = new Node(value);
-            else
+            else if (Left is not null && Left.Data != value)
                 Left.Insert(value);
         }
         else
@@ -26,7 +26,7 @@ public class Node
             // Insert to the right
             if (Right is null)
                 Right = new Node(value);
-            else
+            else if (Right is not null && Right.Data != value)
                 Right.Insert(value);
         }
     }
@@ -34,12 +34,25 @@ public class Node
     public bool Contains(int value)
     {
         // TODO Start Problem 2
+        if (value == Data)
+            return true;
+        else if (value < Data && Left is not null)
+            return Left.Contains(value);
+        else if (value > Data && Right is not null)
+            return Right.Contains(value);
         return false;
     }
 
     public int GetHeight()
     {
         // TODO Start Problem 4
-        return 0; // Replace this line with the correct return statement(s)
+        if (Left is null && Right is null)
+            return 1;
+        else if (Left is null)
+            return 1 + Right.GetHeight();
+        else if (Right is null)
+            return 1 + Left.GetHeight();
+        else
+            return 1 + Math.Max(Left.GetHeight(), Right.GetHeight());
     }
 }
